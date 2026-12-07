@@ -123,47 +123,48 @@ function loadComments(){
     commentUnsub=null;
   }
 
-  const commentList=$("commentList");
-  const commentCount=$("commentCount");
+  const list=$("commentList");
+  const count=$("commentCount");
 
   if(!firebaseReady || !activeBulletin || !currentArticle()){
-    if(commentList) commentList.textContent="Komentar belum tersedia.";
+    list.textContent="Komentar belum tersedia.";
     return;
   }
 
   const aid=currentArticle().id;
 
+  console.log("Memuat komentar untuk artikel:",aid);
+
   commentUnsub=commentsRef()
     .where("articleId","==",aid)
     .orderBy("createdAt","desc")
-    .onSnapshot(s=>{
-      const rows=s.docs.map(d=>({
-        id:d.id,
-        ...d.data()
+    .onSnapshot(snapshot=>{
+
+      const rows=snapshot.docs.map(doc=>({
+        id:doc.id,
+        ...doc.data()
       }));
 
-      if(commentCount){
-        commentCount.textContent=`(${rows.length})`;
-      }
+      console.log("Jumlah komentar ditemukan:",rows.length);
 
-      if(commentList){
-        commentList.innerHTML=rows.length
-          ? rows.map(c=>`
-              <div class="comment">
-                <strong>${esc(c.name||"Pembaca")}</strong>
-                <time>${formatDate(c.createdAt)}</time>
-                <p>${esc(c.text)}</p>
-              </div>
-            `).join("")
-          : '<div class="status">Belum ada komentar. Jadilah yang pertama berkomentar.</div>';
-      }
+      count.textContent=`(${rows.length})`;
 
-    },e=>{
-      console.error("Gagal memuat komentar:",e);
+      list.innerHTML=rows.length
+        ? rows.map(c=>`
+            <div class="comment">
+              <strong>${esc(c.name||"Pembaca")}</strong>
+              <time>${formatDate(c.createdAt)}</time>
+              <p>${esc(c.text)}</p>
+            </div>
+          `).join("")
+        : '<div class="status">Belum ada komentar. Jadilah yang pertama.</div>';
 
-      if(commentList){
-        commentList.textContent="Komentar belum dapat dimuat: "+e.message;
-      }
+    },err=>{
+
+      console.error("ERROR LOAD KOMENTAR:",err);
+
+      list.textContent="Gagal memuat komentar: "+err.message;
+
     });
 }
 $("toggleComments").onclick=()=>{$("commentPanel").classList.toggle("show");$("toggleComments").textContent=$("commentPanel").classList.contains("show")?"Sembunyikan komentar":"Lihat komentar "+$("commentCount").textContent};
@@ -174,62 +175,57 @@ $("commentForm").onsubmit=async e=>{
 
   const status=$("commentStatus");
   const btn=$("submitComment");
-  const name=$("commentName");
   const input=$("commentText");
+  const name=$("commentName");
 
   if(!firebaseReady || !db){
-    if(status) status.textContent="Firebase belum terhubung.";
+    status.textContent="Firebase belum terhubung.";
     return;
   }
 
-  if(!activeBulletin || !currentArticle()){
-    if(status) status.textContent="Artikel tidak ditemukan.";
-    return;
-  }
-
+  const article=currentArticle();
   const text=input.value.trim();
 
+  if(!article || !article.id){
+    status.textContent="ID artikel tidak ditemukan.";
+    return;
+  }
+
   if(!text){
-    if(status) status.textContent="Komentar tidak boleh kosong.";
+    status.textContent="Komentar tidak boleh kosong.";
     return;
   }
 
   btn.disabled=true;
-
-  if(status) status.textContent="Mengirim komentar...";
+  status.textContent="Mengirim komentar...";
 
   try{
     await commentsRef().add({
-      articleId:currentArticle().id,
+      articleId:article.id,
       name:name.value.trim()||"Pembaca",
       text:text,
       createdAt:firebase.firestore.FieldValue.serverTimestamp()
     });
 
+    // Penyimpanan berhasil
     input.value="";
+    status.textContent="Komentar berhasil disimpan.";
 
-    if(status){
-      status.textContent="Komentar berhasil dikirim.";
-    }
+    // Perbarui tampilan secara terpisah
+    $("commentPanel").classList.add("show");
 
-    $("commentPanel")?.classList.add("show");
-
-    if($("toggleComments")){
-      $("toggleComments").textContent=
-        "Sembunyikan komentar "+$("commentCount").textContent;
-    }
+    // Muat ulang listener komentar
+    loadComments();
 
   }catch(err){
-    console.error("Detail kegagalan pengiriman komentar:",err);
-
-    if(status){
-      status.textContent="Gagal mengirim komentar: "+err.message;
-    }
+    console.error("Gagal menyimpan komentar:",err);
+    status.textContent="Gagal menyimpan komentar: "+err.message;
 
   }finally{
     btn.disabled=false;
   }
 };
+
 $("closeModal").onclick=closeArticle;$("articleModal").onclick=e=>{if(e.target.id==="articleModal")closeArticle()};$("prevArticle").onclick=()=>goSlide(activeArticleIndex-1);$("nextArticle").onclick=()=>goSlide(activeArticleIndex+1);
 let touchStart=0;$("modalBody").addEventListener("touchstart",e=>touchStart=e.changedTouches[0].screenX,{passive:true});$("modalBody").addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>65){if(dx<0)goSlide(activeArticleIndex+1);else goSlide(activeArticleIndex-1)}},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeArticle();closeAdmin()}if($("articleModal").classList.contains("show")){if(e.key==="ArrowRight")goSlide(activeArticleIndex+1);if(e.key==="ArrowLeft")goSlide(activeArticleIndex-1)}});
