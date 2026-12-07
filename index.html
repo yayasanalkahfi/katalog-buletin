@@ -116,10 +116,120 @@ function goSlide(i){if(i<0||i>=activeBulletin.articles.length)return;activeArtic
 function closeArticle(){ $("articleModal").classList.remove("show");document.body.style.overflow="";if(commentUnsub){commentUnsub();commentUnsub=null}}
 function currentArticle(){return activeBulletin.articles[activeArticleIndex]}
 function commentsRef(){return db.collection("bulletins").doc(activeBulletin.id).collection("comments")}
-function loadComments(){if(commentUnsub){commentUnsub();commentUnsub=null}if(!firebaseReady)return;const aid=currentArticle().id;commentUnsub=commentsRef().where("articleId","==",aid).orderBy("createdAt","desc").onSnapshot(s=>{const rows=s.docs.map(d=>({id:d.id,...d.data()}));$("commentCount").textContent=`(${rows.length})`;$("commentList").innerHTML=rows.length?rows.map(c=>`<div class="comment"><strong>${esc(c.name||"Pembaca")}</strong><time>${formatDate(c.createdAt)}</time><p>${esc(c.text)}</p></div>`).join(""):'<div class="status">Belum ada komentar. Jadilah yang pertama berkomentar.</div>'},e=>{console.error(e);$("commentList").textContent="Komentar belum dapat dimuat."})}
+
+function loadComments(){
+  if(commentUnsub){
+    commentUnsub();
+    commentUnsub=null;
+  }
+
+  const commentList=$("commentList");
+  const commentCount=$("commentCount");
+
+  if(!firebaseReady || !activeBulletin || !currentArticle()){
+    if(commentList) commentList.textContent="Komentar belum tersedia.";
+    return;
+  }
+
+  const aid=currentArticle().id;
+
+  commentUnsub=commentsRef()
+    .where("articleId","==",aid)
+    .orderBy("createdAt","desc")
+    .onSnapshot(s=>{
+      const rows=s.docs.map(d=>({
+        id:d.id,
+        ...d.data()
+      }));
+
+      if(commentCount){
+        commentCount.textContent=`(${rows.length})`;
+      }
+
+      if(commentList){
+        commentList.innerHTML=rows.length
+          ? rows.map(c=>`
+              <div class="comment">
+                <strong>${esc(c.name||"Pembaca")}</strong>
+                <time>${formatDate(c.createdAt)}</time>
+                <p>${esc(c.text)}</p>
+              </div>
+            `).join("")
+          : '<div class="status">Belum ada komentar. Jadilah yang pertama berkomentar.</div>';
+      }
+
+    },e=>{
+      console.error("Gagal memuat komentar:",e);
+
+      if(commentList){
+        commentList.textContent="Komentar belum dapat dimuat: "+e.message;
+      }
+    });
+}
 $("toggleComments").onclick=()=>{$("commentPanel").classList.toggle("show");$("toggleComments").textContent=$("commentPanel").classList.contains("show")?"Sembunyikan komentar":"Lihat komentar "+$("commentCount").textContent};
 $("toggleCommentForm").onclick=()=>$("commentFormPanel").classList.toggle("show");
-$("commentForm").onsubmit=async e=>{e.preventDefault();if(!firebaseReady){toast("Firebase belum dikonfigurasi.");return}const text=$("commentText").value.trim();if(!text)return;const btn=$("submitComment");btn.disabled=true;try{await commentsRef().add({articleId:currentArticle().id,name:$("commentName").value.trim()||"Pembaca",text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$("commentText").value="";$("commentStatus").textContent="Komentar berhasil dikirim."; $("commentPanel").classList.add("show");$("toggleComments").textContent="Sembunyikan komentar "+$("commentCount").textContent}catch(err){$("commentStatus").textContent="Gagal mengirim komentar: "+err.message}finally{btn.disabled=false}};
+
+$("commentForm").onsubmit=async e=>{
+  e.preventDefault();
+
+  const status=$("commentStatus");
+  const btn=$("submitComment");
+  const name=$("commentName");
+  const input=$("commentText");
+
+  if(!firebaseReady || !db){
+    if(status) status.textContent="Firebase belum terhubung.";
+    return;
+  }
+
+  if(!activeBulletin || !currentArticle()){
+    if(status) status.textContent="Artikel tidak ditemukan.";
+    return;
+  }
+
+  const text=input.value.trim();
+
+  if(!text){
+    if(status) status.textContent="Komentar tidak boleh kosong.";
+    return;
+  }
+
+  btn.disabled=true;
+
+  if(status) status.textContent="Mengirim komentar...";
+
+  try{
+    await commentsRef().add({
+      articleId:currentArticle().id,
+      name:name.value.trim()||"Pembaca",
+      text:text,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    input.value="";
+
+    if(status){
+      status.textContent="Komentar berhasil dikirim.";
+    }
+
+    $("commentPanel")?.classList.add("show");
+
+    if($("toggleComments")){
+      $("toggleComments").textContent=
+        "Sembunyikan komentar "+$("commentCount").textContent;
+    }
+
+  }catch(err){
+    console.error("Detail kegagalan pengiriman komentar:",err);
+
+    if(status){
+      status.textContent="Gagal mengirim komentar: "+err.message;
+    }
+
+  }finally{
+    btn.disabled=false;
+  }
+};
 $("closeModal").onclick=closeArticle;$("articleModal").onclick=e=>{if(e.target.id==="articleModal")closeArticle()};$("prevArticle").onclick=()=>goSlide(activeArticleIndex-1);$("nextArticle").onclick=()=>goSlide(activeArticleIndex+1);
 let touchStart=0;$("modalBody").addEventListener("touchstart",e=>touchStart=e.changedTouches[0].screenX,{passive:true});$("modalBody").addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touchStart;if(Math.abs(dx)>65){if(dx<0)goSlide(activeArticleIndex+1);else goSlide(activeArticleIndex-1)}},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeArticle();closeAdmin()}if($("articleModal").classList.contains("show")){if(e.key==="ArrowRight")goSlide(activeArticleIndex+1);if(e.key==="ArrowLeft")goSlide(activeArticleIndex-1)}});
