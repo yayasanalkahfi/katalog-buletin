@@ -8,13 +8,13 @@
 <style>
 :root{--navy:#102c43;--blue:#176b87;--teal:#3a9aa5;--gold:#d9ad62;--paper:#f4f7f9;--ink:#172d3d;--muted:#70818d;--line:#e2e9ed;--white:#fff;--danger:#b94343;--shadow:0 12px 34px #15374b12}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.hero{background:linear-gradient(120deg,#0b2238,#15536c 68%,#247e88);color:#fff;padding:22px max(18px,calc((100vw - 1180px)/2)) 38px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff25;border-radius:50%;right:5%;top:-290px;box-shadow:0 0 0 42px #ffffff09,0 0 0 90px #ffffff07;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;z-index:1}.brand{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brandmark{width:38px;height:38px;border:1px solid #ffffff88;border-radius:11px;display:grid;place-items:center;font:23px Georgia}.top-actions{display:flex;gap:9px}.ghost{background:#ffffff13;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:9px 12px;font-size:11px}.hero-inner{max-width:1180px;margin:43px auto 0;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a9d7df;font-weight:800}.hero h1{font:500 clamp(36px,5vw,58px)/1.04 Georgia,serif;margin:12px 0;max-width:700px}.hero p{font-size:14px;line-height:1.7;color:#d2e3e8;max-width:590px;margin:0}.stats{display:flex;gap:30px;margin-top:25px}.stat strong{display:block;font:25px Georgia}.stat span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#b7d1d9}
-main{max-width:1180px;margin:auto;padding:27px 20px 70px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.toolbar h2{font:500 26px Georgia;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.field,.select,.area{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;font-size:12px}.field:focus,.select:focus,.area:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3a9aa51b}.search{width:250px}.years{display:flex;gap:7px;overflow:auto;padding:19px 0 17px}.chip{border:1px solid var(--line);background:#fff;color:#637684;border-radius:30px;padding:8px 13px;font-size:11px;white-space:nowrap}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}.section{display:flex;align-items:center;gap:12px;margin:10px 0 17px}.section b{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#687d89}.section span{height:1px;background:var(--line);flex:1}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid #e5ebef;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #17354a08;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6dce3}.banner{height:150px;position:relative;overflow:hidden;color:white;padding:17px 18px;background-size:cover;background-position:center}.banner.pattern-0{background-image:linear-gradient(125deg,#102c43,#1d7180)}.banner.pattern-1{background-image:linear-gradient(135deg,#39245f,#a34e79)}.banner.pattern-2{background-image:linear-gradient(125deg,#174d45,#70a58a)}.banner.pattern-3{background-image:linear-gradient(135deg,#553b25,#c18a4b)}.banner.pattern-4{background-image:linear-gradient(125deg,#243b70,#5479b7)}.banner.pattern-5{background-image:linear-gradient(135deg,#603b48,#bd777b)}.banner.pattern-6{background-image:linear-gradient(125deg,#234d58,#4a9b9a)}.banner.pattern-7{background-image:linear-gradient(135deg,#343b45,#7d8794)}.banner:before,.banner:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:180px;height:180px;right:-25px;top:-100px;pointer-events:none}.banner:after{width:125px;height:125px;right:25px;top:45px}.banner .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:1}.banner .n{font:44px/1 Georgia;margin-top:12px;position:relative;z-index:1}.banner .y{font-size:11px;opacity:.85;position:relative;z-index:1}.banner .watermark{position:absolute;right:17px;bottom:9px;font:38px Georgia;color:#ffffff75;z-index:1}.bodycard{padding:15px 17px 16px}.meta{display:flex;justify-content:space-between;color:#8998a1;font-size:10px;text-transform:uppercase;letter-spacing:.08em}.count{color:var(--blue);font-weight:800}.bodycard h3{font:500 18px Georgia;margin:11px 0}.titles{list-style:none;margin:0;padding:0}.titles li{font-size:11px;line-height:1.45;color:#627582;padding:7px 0;border-top:1px solid #edf1f3;display:flex;gap:8px}.titles li:before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%;margin-top:5px;flex:none}.foot{display:flex;justify-content:space-between;margin-top:12px;color:#87959e;font-size:10px}.open{color:var(--blue);font-weight:800}.empty{display:none;text-align:center;padding:45px;background:white;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.hero{background:linear-gradient(120deg,#0b2238,#15536c 68%,#247e88);color:#fff;padding:22px max(18px,calc((100vw - 1180px)/2)) 38px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff25;border-radius:50%;right:5%;top:-290px;box-shadow:0 0 0 42px #ffffff09,0 0 0 90px #ffffff07;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;position:relative;z-index:1}.brand{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brandmark{width:38px;height:38px;border:1px solid #ffffff88;border-radius:11px;display:grid;place-items:center;font:23px Georgia}.ghost{background:#ffffff13;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:9px 12px;font-size:11px}.hero-inner{max-width:1180px;margin:43px auto 0;position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#a9d7df;font-weight:800}.hero h1{font:500 clamp(36px,5vw,58px)/1.04 Georgia,serif;margin:12px 0;max-width:700px}.hero p{font-size:14px;line-height:1.7;color:#d2e3e8;max-width:590px;margin:0}.stats{display:flex;gap:30px;margin-top:25px}.stat strong{display:block;font:25px Georgia}.stat span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#b7d1d9}
+main{max-width:1180px;margin:auto;padding:27px 20px 70px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.toolbar h2{font:500 26px Georgia;margin:0}.tools{display:flex;gap:8px;flex-wrap:wrap}.field,.select,.area{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;font-size:12px}.field:focus,.select:focus,.area:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3a9aa51b}.search{width:250px}.years{display:flex;gap:7px;overflow:auto;padding:19px 0 17px}.chip{border:1px solid var(--line);background:#fff;color:#637684;border-radius:30px;padding:8px 13px;font-size:11px;white-space:nowrap}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}.section{display:flex;align-items:center;gap:12px;margin:10px 0 17px}.section b{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#687d89}.section span{height:1px;background:var(--line);flex:1}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid #e5ebef;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #17354a08;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6dce3}.banner{height:150px;position:relative;overflow:hidden;color:white;padding:17px 18px;background-size:cover;background-position:center}.banner.pattern-0{background-image:linear-gradient(125deg,#102c43,#1d7180)}.banner.pattern-1{background-image:linear-gradient(135deg,#39245f,#a34e79)}.banner.pattern-2{background-image:linear-gradient(125deg,#174d45,#70a58a)}.banner.pattern-3{background-image:linear-gradient(135deg,#553b25,#c18a4b)}.banner.pattern-4{background-image:linear-gradient(125deg,#243b70,#5479b7)}.banner.pattern-5{background-image:linear-gradient(135deg,#603b48,#bd777b)}.banner.pattern-6{background-image:linear-gradient(125deg,#234d58,#4a9b9a)}.banner.pattern-7{background-image:linear-gradient(135deg,#343b45,#7d8794)}.banner:before,.banner:after{content:"";position:absolute;border:1px solid #ffffff45;border-radius:50%;width:180px;height:180px;right:-25px;top:-100px;pointer-events:none}.banner:after{width:125px;height:125px;right:25px;top:45px}.banner .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;position:relative;z-index:1}.banner .n{font:44px/1 Georgia;margin-top:12px;position:relative;z-index:1}.banner .y{font-size:11px;opacity:.85;position:relative;z-index:1}.banner .watermark{position:absolute;right:17px;bottom:9px;font:38px Georgia;color:#ffffff75;z-index:1}.bodycard{padding:15px 17px 16px}.meta{display:flex;justify-content:space-between;color:#8998a1;font-size:10px;text-transform:uppercase;letter-spacing:.08em;gap:8px}.count{color:var(--blue);font-weight:800}.bodycard h3{font:500 18px Georgia;margin:11px 0}.titles{list-style:none;margin:0;padding:0}.titles li{font-size:11px;line-height:1.45;color:#627582;padding:7px 0;border-top:1px solid #edf1f3;display:flex;gap:8px}.titles li:before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%;margin-top:5px;flex:none}.foot{display:flex;justify-content:space-between;margin-top:12px;color:#87959e;font-size:10px}.open{color:var(--blue);font-weight:800}.empty{display:none;text-align:center;padding:45px;background:white;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
 footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a99a2;font-size:10px}
-.overlay{display:none;position:fixed;inset:0;background:#071b2bdc;backdrop-filter:blur(6px);z-index:20;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{background:#f8fafb;border-radius:18px;width:min(940px,100%);max-height:94vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px #0006}.modalhead{background:var(--navy);color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}.mutedcap{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#9dc8d1}.modaltitle{font:20px Georgia;margin-top:4px}.x{width:35px;height:35px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:white;font-size:20px}.modalbody{padding:22px;overflow:auto}.slidecount{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#82939d;margin-bottom:12px}.article-layout{display:block;max-width:780px;margin:0 auto}.copy .tag{display:inline-block;background:#e4f0f2;color:#276a79;padding:6px 9px;border-radius:4px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.copy h2{font:500 clamp(25px,3vw,35px)/1.14 Georgia;margin:13px 0 7px}.author{font-size:11px;color:var(--blue);font-weight:700;margin-bottom:13px}.review{font-size:13px;line-height:1.8;color:#5e707c;white-space:pre-wrap}.comments{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.comment-actions{display:flex;gap:9px;flex-wrap:wrap}.softbtn{border:1px solid #dbe5e9;background:white;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:11px}.softbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.comment-panel{display:none;margin-top:13px}.comment-panel.show{display:block}.comment-list{max-height:180px;overflow:auto;display:grid;gap:8px;margin-bottom:12px}.comment{background:white;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.comment strong{font-size:11px}.comment time{font-size:9px;color:#9aa6ad;margin-left:8px}.comment p{font-size:11px;color:#596d79;line-height:1.5;margin:6px 0 0;white-space:pre-wrap}.comment-form{display:grid;gap:8px}.comment-form .field,.comment-form .area{width:100%}.area{resize:vertical;min-height:75px}.modalnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-top:1px solid var(--line);background:#fff}.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border:0;padding:0;border-radius:20px;background:#d3dde2}.dot.active{width:20px;background:var(--blue)}.navbtn{border:1px solid #dbe4e9;background:white;border-radius:8px;padding:9px 12px;font-size:11px}.navbtn.primary{background:var(--navy);color:white;border-color:var(--navy)}.navbtn:disabled{opacity:.35;cursor:default}
+.overlay{display:none;position:fixed;inset:0;background:#071b2bdc;backdrop-filter:blur(6px);z-index:20;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{background:#f8fafb;border-radius:18px;width:min(940px,100%);max-height:94vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px #0006}.modalhead{background:var(--navy);color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}.mutedcap{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#9dc8d1}.modaltitle{font:20px Georgia;margin-top:4px}.x{width:35px;height:35px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:white;font-size:20px}.modalbody{padding:22px;overflow:auto}.slidecount{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#82939d;margin-bottom:12px}.article-layout{display:block;max-width:780px;margin:0 auto}.copy .tag{display:inline-block;background:#e4f0f2;color:#276a79;padding:6px 9px;border-radius:4px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.copy h2{font:500 clamp(25px,3vw,35px)/1.14 Georgia;margin:13px 0 7px}.author{font-size:11px;color:var(--blue);font-weight:700;margin-bottom:13px}.review{font-size:13px;line-height:1.8;color:#5e707c;white-space:pre-wrap}.comments{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.comment-actions{display:flex;gap:9px;flex-wrap:wrap}.softbtn{border:1px solid #dbe5e9;background:white;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:11px}.softbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.comment-panel{display:none;margin-top:13px}.comment-panel.show{display:block}.comment-list{max-height:220px;overflow:auto;display:grid;gap:8px;margin-bottom:12px}.comment{background:white;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.comment strong{font-size:11px}.comment time{font-size:9px;color:#9aa6ad;margin-left:8px}.comment p{font-size:11px;color:#596d79;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form{display:grid;gap:8px}.comment-form .field,.comment-form .area{width:100%}.area{resize:vertical;min-height:75px}.modalnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-top:1px solid var(--line);background:#fff}.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border:0;padding:0;border-radius:20px;background:#d3dde2}.dot.active{width:20px;background:var(--blue)}.navbtn{border:1px solid #dbe4e9;background:white;border-radius:8px;padding:9px 12px;font-size:11px}.navbtn.primary{background:var(--navy);color:white;border-color:var(--navy)}.navbtn:disabled{opacity:.35;cursor:default}
 .adminwrap{max-width:1180px;margin:24px auto 60px;padding:0 20px;display:none}.adminwrap.show{display:block}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adminhead h2{font:26px Georgia;margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px;box-shadow:0 3px 15px #17354a08}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgroup{display:grid;gap:6px}.formgroup label{font-size:11px;font-weight:700;color:#5f7380}.formgroup .field,.formgroup .area,.formgroup .select{width:100%}.article-editor{border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:12px;background:#fbfcfd}.article-editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800}.article-editor .admin-grid{grid-template-columns:1fr 1fr}.article-editor .wide{grid-column:1/-1}.btn{border:0;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:700;background:var(--navy);color:white}.btn.secondary{background:#e8f0f3;color:#285d70}.btn.danger{background:#fff0f0;color:var(--danger)}.btn:disabled{opacity:.55;cursor:wait}.adminlist{display:grid;gap:8px}.adminrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:9px}.adminrow strong{font-size:12px}.adminrow small{display:block;color:var(--muted);margin-top:3px;font-size:10px}.rowactions{display:flex;gap:6px;flex-wrap:wrap}.notice{padding:10px 12px;background:#fff8e9;border:1px solid #f0dfb9;color:#755c2d;border-radius:8px;font-size:11px;line-height:1.5;margin-top:10px}.status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}.loginbox{max-width:380px;margin:55px auto;background:white;padding:24px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.loginbox h2{font:25px Georgia;margin:0 0 7px}.loginbox p{font-size:12px;color:var(--muted);line-height:1.6}.loginbox .field{width:100%;margin:8px 0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{margin-top:34px}}
-@media(max-width:600px){.hero{padding:18px 16px 27px}.hero-inner{margin-top:33px}.hero h1{font-size:39px}.stats{gap:18px}.stat strong{font-size:21px}main{padding:22px 14px 50px}.toolbar{align-items:flex-start}.tools{width:100%}.search{flex:1;min-width:0}.grid{grid-template-columns:1fr;gap:13px}.banner{height:130px}.overlay{padding:0;align-items:flex-end}.modal{width:100%;max-height:96vh;border-radius:17px 17px 0 0}.modalbody{padding:16px}.article-layout{display:block}.copy h2{font-size:27px;margin:9px 0 5px}.review{font-size:12px}.modalhead{padding:14px 17px}.modalnav{padding:11px 15px}.adminwrap{padding:0 13px}.admin-grid,.article-editor .admin-grid{grid-template-columns:1fr}.article-editor .wide{grid-column:auto}}
+@media(max-width:600px){.hero{padding:18px 16px 27px}.hero-inner{margin-top:33px}.hero h1{font-size:39px}.stats{gap:18px}.stat strong{font-size:21px}main{padding:22px 14px 50px}.toolbar{align-items:flex-start}.tools{width:100%}.search{flex:1;min-width:0}.grid{grid-template-columns:1fr;gap:13px}.banner{height:130px}.overlay{padding:0;align-items:flex-end}.modal{width:100%;max-height:96vh;border-radius:17px 17px 0 0}.modalbody{padding:16px}.copy h2{font-size:27px;margin:9px 0 5px}.review{font-size:12px}.modalhead{padding:14px 17px}.modalnav{padding:11px 15px}.adminwrap{padding:0 13px}.admin-grid,.article-editor .admin-grid{grid-template-columns:1fr}.article-editor .wide{grid-column:auto}.adminrow{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -25,7 +25,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
 <main id="publicMain">
  <div class="toolbar"><h2>Jelajahi buletin</h2><div class="tools"><input class="field search" id="search" placeholder="Cari judul, penulis, edisi…"><select class="select" id="yearFilter"><option value="all">Semua tahun</option></select></div></div>
  <div class="years" id="yearChips"></div><div class="section"><b id="sectionLabel">Edisi terbaru</b><span></span></div>
- <div class="grid" id="bulletinGrid"></div><div class="empty" id="empty">Belum ada buletin atau tidak ada hasil pencarian.</div>
+ <div class="grid" id="bulletinGrid"></div><div class="empty" id="empty">Memuat arsip buletin…</div>
 </main>
 <section class="adminwrap" id="adminArea">
  <div id="loginView" class="loginbox"><h2>Masuk pengelola</h2><p>Masukkan PIN untuk membuka pengelolaan arsip buletin.</p><input id="pinInput" class="field" type="password" placeholder="Masukkan PIN" autocomplete="off"><button class="btn" id="pinSubmit" style="width:100%">Masuk</button><div id="loginMessage" class="status"></div><div class="notice">PIN pada aplikasi ini hanya pembatas tampilan, bukan perlindungan keamanan database.</div></div>
@@ -43,7 +43,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
 <div class="overlay" id="articleModal" role="dialog" aria-modal="true">
  <div class="modal"><div class="modalhead"><div><div class="mutedcap">Arsip buletin · <span id="modalYear"></span></div><div class="modaltitle" id="modalIssue"></div></div><button class="x" id="closeModal" aria-label="Tutup">×</button></div>
  <div class="modalbody" id="modalBody"><div class="slidecount" id="slideCount"></div><div class="article-layout"><div class="copy"><span class="tag">Artikel buletin</span><h2 id="articleTitle"></h2><div class="author" id="articleAuthor"></div><div class="review" id="articleReview"></div></div></div>
- <div class="comments"><div class="comment-actions"><button class="softbtn" id="toggleComments">Lihat komentar <span id="commentCount">(0)</span></button><button class="softbtn primary" id="toggleCommentForm">Berikan komentar</button></div><div class="comment-panel" id="commentPanel"><div class="comment-list" id="commentList"></div></div><div class="comment-panel" id="commentFormPanel"><form class="comment-form" id="commentForm"><input class="field" id="commentName" maxlength="70" placeholder="Nama (opsional)"><textarea class="area" id="commentText" maxlength="2000" required placeholder="Tulis komentar terkait artikel ini…"></textarea><button class="btn" id="submitComment" type="submit">Kirim komentar</button><div class="status" id="commentStatus" aria-live="polite"></div></form></div></div>
+ <div class="comments"><div class="comment-actions"><button class="softbtn" id="toggleComments">Lihat komentar <span id="commentCount">(0)</span></button><button class="softbtn primary" id="toggleCommentForm">Berikan komentar</button></div><div class="comment-panel" id="commentPanel"><div class="comment-list" id="commentList">Komentar akan dimuat saat artikel dibuka.</div></div><div class="comment-panel" id="commentFormPanel"><form class="comment-form" id="commentForm"><input class="field" id="commentName" maxlength="70" placeholder="Nama (opsional)"><textarea class="area" id="commentText" maxlength="2000" required placeholder="Tulis komentar terkait artikel ini…"></textarea><button class="btn" id="submitComment" type="submit">Kirim komentar</button><div class="status" id="commentStatus" aria-live="polite"></div></form></div></div>
  </div><div class="modalnav"><div class="dots" id="slideDots"></div><div class="rowactions"><button class="navbtn" id="prevArticle">← Sebelumnya</button><button class="navbtn primary" id="nextArticle">Berikutnya →</button></div></div></div>
 </div>
 <div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;padding:11px 16px;border-radius:9px;font-size:12px;display:none;z-index:50;max-width:90vw"></div>
@@ -53,7 +53,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
 <script>
 "use strict";
 
-/* Firebase Web App configuration */
+/* Konfigurasi Firebase proyek Katalog Buletin */
 const firebaseConfig = {
   apiKey: "AIzaSyBbGqjQjC63tS2qBxkwHeSORKcFMuDntp4",
   authDomain: "katalog-buletin.firebaseapp.com",
@@ -62,32 +62,35 @@ const firebaseConfig = {
   messagingSenderId: "563256123178",
   appId: "1:563256123178:web:4301cdec634c195ab3c853"
 };
-
-/* PIN ini hanya pembatas tampilan di browser, bukan autentikasi aman. */
-const ADMIN_PIN = "asetbc";
+const ADMIN_PIN = "123456";
 
 let db = null;
 let firebaseReady = false;
 let bulletins = [];
 let activeBulletin = null;
 let activeArticleIndex = 0;
-let commentUnsub = null;
+let commentUnsubscribe = null;
 let toastTimer = null;
 
 const $ = id => document.getElementById(id);
-const $$ = selector => [...document.querySelectorAll(selector)];
+const $$ = selector => Array.from(document.querySelectorAll(selector));
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[ch]));
 
+function setText(id, value) {
+  const node = $(id);
+  if (node) node.textContent = value;
+  else console.error("Elemen HTML tidak ditemukan:", "#" + id);
+}
 function toast(message) {
   const node = $("toast");
+  if (!node) return;
   node.textContent = message;
   node.style.display = "block";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => node.style.display = "none", 3200);
+  toastTimer = setTimeout(() => { node.style.display = "none"; }, 3200);
 }
-
 function initFirebase() {
   try {
     if (!window.firebase) throw new Error("Pustaka Firebase gagal dimuat. Periksa koneksi internet.");
@@ -96,56 +99,70 @@ function initFirebase() {
     firebaseReady = true;
     return true;
   } catch (error) {
-    firebaseReady = false;
-    db = null;
     console.error("Firebase initialization:", error);
-    $("empty").style.display = "block";
-    $("empty").textContent = "Firebase belum terhubung: " + error.message;
+    setText("empty", "Firebase belum terhubung: " + error.message);
+    if ($("empty")) $("empty").style.display = "block";
     return false;
   }
 }
-
 function slugId() {
   return "a_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
 }
 function formatDate(timestamp) {
   try {
-    return timestamp && timestamp.toDate
-      ? timestamp.toDate().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})
-      : "Baru saja";
+    if (timestamp && typeof timestamp.toDate === "function") {
+      return timestamp.toDate().toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+    }
+    return "Baru saja";
   } catch (_) { return ""; }
 }
-function sorted() {
+function timestampMillis(value) {
+  if (value && typeof value.toMillis === "function") return value.toMillis();
+  if (value && typeof value.toDate === "function") return value.toDate().getTime();
+  return 0;
+}
+function sortedBulletins() {
   return [...bulletins].sort((a,b) => Number(b.year)-Number(a.year) || Number(b.issue)-Number(a.issue));
 }
 function currentArticle() {
-  return activeBulletin && activeBulletin.articles
-    ? activeBulletin.articles[activeArticleIndex]
-    : null;
+  return activeBulletin && Array.isArray(activeBulletin.articles)
+    ? activeBulletin.articles[activeArticleIndex] || null : null;
 }
 function commentsRef() {
+  if (!db || !activeBulletin || !activeBulletin.id) throw new Error("Referensi edisi buletin tidak ditemukan.");
   return db.collection("bulletins").doc(activeBulletin.id).collection("comments");
+}
+function stopCommentListener() {
+  if (typeof commentUnsubscribe === "function") {
+    commentUnsubscribe();
+  }
+  commentUnsubscribe = null;
 }
 
 async function loadBulletins() {
   if (!firebaseReady) return;
+  if ($("empty")) {
+    $("empty").style.display = "block";
+    $("empty").textContent = "Memuat arsip buletin…";
+  }
   try {
     const snapshot = await db.collection("bulletins").get();
     bulletins = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
     renderPublic();
     renderAdminList();
   } catch (error) {
-    console.error("Load bulletins:",error);
-    $("empty").style.display = "block";
-    $("empty").textContent = "Gagal memuat arsip: " + error.message;
+    console.error("Load bulletins:", error);
+    if ($("empty")) {
+      $("empty").style.display = "block";
+      $("empty").textContent = "Gagal memuat arsip: " + error.message;
+    }
   }
 }
-
 function updateStats() {
   const years = [...new Set(bulletins.map(b => Number(b.year)))];
-  $("yearStat").textContent = years.length;
-  $("issueStat").textContent = bulletins.length;
-  $("articleStat").textContent = bulletins.reduce((sum,b) => sum + (b.articles || []).length,0);
+  setText("yearStat", years.length);
+  setText("issueStat", bulletins.length);
+  setText("articleStat", bulletins.reduce((sum,b) => sum + (Array.isArray(b.articles) ? b.articles.length : 0),0));
 }
 function patternFor(bulletin) {
   const key = String(bulletin.year) + "-" + String(bulletin.issue);
@@ -153,76 +170,59 @@ function patternFor(bulletin) {
   for (let i=0;i<key.length;i++) hash = (hash*31 + key.charCodeAt(i)) | 0;
   return Math.abs(hash)%8;
 }
-
 function renderPublic() {
   updateStats();
-  const query = $("search").value.trim().toLowerCase();
-  const previousYear = $("yearFilter").value;
+  const query = $("search") ? $("search").value.trim().toLowerCase() : "";
+  const previousYear = $("yearFilter") ? $("yearFilter").value : "all";
   const years = [...new Set(bulletins.map(b => Number(b.year)))].sort((a,b)=>b-a);
-
   $("yearFilter").innerHTML = '<option value="all">Semua tahun</option>' +
     years.map(year=>`<option value="${year}">${year}</option>`).join("");
-  $("yearFilter").value = previousYear === "all" || years.includes(Number(previousYear))
-    ? previousYear : "all";
+  $("yearFilter").value = previousYear === "all" || years.includes(Number(previousYear)) ? previousYear : "all";
   const selectedYear = $("yearFilter").value;
-
   $("yearChips").innerHTML =
     `<button class="chip ${selectedYear==="all"?"active":""}" data-year="all">Semua</button>` +
     years.map(year=>`<button class="chip ${String(year)===selectedYear?"active":""}" data-year="${year}">${year}</button>`).join("");
   $$("#yearChips button").forEach(button => {
     button.onclick = () => { $("yearFilter").value=button.dataset.year; renderPublic(); };
   });
-
-  const list = sorted().filter(b => {
-    const text = `${b.year} edisi ${b.issue} ${b.name||""} ${(b.articles||[]).map(a=>`${a.title||""} ${a.author||""} ${a.review||""}`).join(" ")}`.toLowerCase();
+  const list = sortedBulletins().filter(b => {
+    const articles = Array.isArray(b.articles) ? b.articles : [];
+    const text = `${b.year} edisi ${b.issue} ${b.name||""} ${articles.map(a=>`${a.title||""} ${a.author||""} ${a.review||""}`).join(" ")}`.toLowerCase();
     return (selectedYear==="all" || String(b.year)===selectedYear) && (!query || text.includes(query));
   });
-
-  $("sectionLabel").textContent = selectedYear==="all" ? "Edisi terbaru" : "Arsip tahun " + selectedYear;
-  $("bulletinGrid").innerHTML = list.map(b => `
-    <article class="card" data-id="${esc(b.id)}">
-      <div class="banner pattern-${patternFor(b)}">
-        <div class="k">Buletin · Arsip tahunan</div>
-        <div class="n">Ed. ${String(b.issue).padStart(2,"0")}</div>
-        <div class="y">Th. ${esc(b.year)}</div><div class="watermark">B.</div>
-      </div>
-      <div class="bodycard">
-        <div class="meta"><span>${esc(b.name||"Buletin Mingguan")}</span><span class="count">${(b.articles||[]).length} Artikel</span></div>
-        <h3>Buletin Tahun ${esc(b.year)} · Edisi ${esc(b.issue)}</h3>
-        <ul class="titles">
-          ${(b.articles||[]).slice(0,4).map(a=>`<li>${esc(a.title||"Tanpa judul")}</li>`).join("")}
-          ${(b.articles||[]).length>4?`<li>+ ${(b.articles||[]).length-4} artikel lainnya</li>`:""}
-        </ul>
-        <div class="foot"><span>Tahun ${esc(b.year)} · Edisi ${esc(b.issue)}</span><span class="open">LIHAT ISI ↗</span></div>
-      </div>
-    </article>`).join("");
-
+  setText("sectionLabel", selectedYear==="all" ? "Edisi terbaru" : "Arsip tahun " + selectedYear);
+  $("bulletinGrid").innerHTML = list.map(b => {
+    const articles = Array.isArray(b.articles) ? b.articles : [];
+    return `<article class="card" data-id="${esc(b.id)}">
+      <div class="banner pattern-${patternFor(b)}"><div class="k">Buletin · Arsip tahunan</div><div class="n">Ed. ${String(b.issue).padStart(2,"0")}</div><div class="y">Th. ${esc(b.year)}</div><div class="watermark">B.</div></div>
+      <div class="bodycard"><div class="meta"><span>${esc(b.name||"Buletin Mingguan")}</span><span class="count">${articles.length} Artikel</span></div>
+      <h3>Buletin Tahun ${esc(b.year)} · Edisi ${esc(b.issue)}</h3>
+      <ul class="titles">${articles.slice(0,4).map(a=>`<li>${esc(a.title||"Tanpa judul")}</li>`).join("")}${articles.length>4?`<li>+ ${articles.length-4} artikel lainnya</li>`:""}</ul>
+      <div class="foot"><span>Tahun ${esc(b.year)} · Edisi ${esc(b.issue)}</span><span class="open">LIHAT ISI ↗</span></div></div></article>`;
+  }).join("");
   $$("#bulletinGrid .card").forEach(card => card.onclick = () => openBulletin(card.dataset.id));
   $("empty").style.display = list.length ? "none" : "block";
-  if (!list.length) $("empty").textContent = query || selectedYear!=="all"
-    ? "Tidak ada buletin yang sesuai dengan pencarian."
-    : "Belum ada buletin yang tersimpan.";
+  if (!list.length) $("empty").textContent = query || selectedYear!=="all" ? "Tidak ada buletin yang sesuai dengan pencarian." : "Belum ada buletin yang tersimpan.";
 }
-
 function openBulletin(id) {
-  activeBulletin = bulletins.find(b=>b.id===id);
+  activeBulletin = bulletins.find(b=>b.id===id) || null;
   if (!activeBulletin) return;
-  if (!(activeBulletin.articles||[]).length) { toast("Edisi ini belum memiliki artikel."); return; }
+  const articles = Array.isArray(activeBulletin.articles) ? activeBulletin.articles : [];
+  if (!articles.length) { toast("Edisi ini belum memiliki artikel."); return; }
   activeArticleIndex = 0;
   $("articleModal").classList.add("show");
   document.body.style.overflow = "hidden";
-  $("modalYear").textContent = activeBulletin.year;
-  $("modalIssue").textContent = `${activeBulletin.name||"Buletin Mingguan"} · Edisi ${activeBulletin.issue}`;
+  setText("modalYear", activeBulletin.year);
+  setText("modalIssue", `${activeBulletin.name||"Buletin Mingguan"} · Edisi ${activeBulletin.issue}`);
   renderArticle();
 }
-
 function renderArticle() {
   const article = currentArticle();
   if (!article) return;
-  $("slideCount").textContent = `Artikel ${activeArticleIndex+1} dari ${activeBulletin.articles.length}`;
-  $("articleTitle").textContent = article.title || "Tanpa judul";
-  $("articleAuthor").textContent = article.author ? "Penulis: "+article.author : "Penulis belum dicantumkan";
-  $("articleReview").textContent = article.review || "Resensi belum tersedia.";
+  setText("slideCount", `Artikel ${activeArticleIndex+1} dari ${activeBulletin.articles.length}`);
+  setText("articleTitle", article.title || "Tanpa judul");
+  setText("articleAuthor", article.author ? "Penulis: "+article.author : "Penulis belum dicantumkan");
+  setText("articleReview", article.review || "Resensi belum tersedia.");
   $("slideDots").innerHTML = activeBulletin.articles.map((_,i)=>
     `<button class="dot ${i===activeArticleIndex?"active":""}" data-i="${i}" aria-label="Artikel ${i+1}"></button>`
   ).join("");
@@ -230,13 +230,12 @@ function renderArticle() {
   $("prevArticle").disabled = activeArticleIndex===0;
   $("nextArticle").disabled = activeArticleIndex===activeBulletin.articles.length-1;
   $("nextArticle").textContent = $("nextArticle").disabled ? "Artikel terakhir" : "Berikutnya →";
-
   $("commentPanel").classList.remove("show");
   $("commentFormPanel").classList.remove("show");
-  $("toggleComments").textContent = "Lihat komentar (0)";
-  $("commentCount").textContent = "(0)";
-  $("commentList").textContent = "Memuat komentar…";
-  $("commentStatus").textContent = "";
+  setText("toggleComments", "Lihat komentar");
+  setText("commentCount", "(0)");
+  setText("commentList", "Memuat komentar…");
+  setText("commentStatus", "");
   loadComments();
 }
 function goSlide(index) {
@@ -245,12 +244,6 @@ function goSlide(index) {
   renderArticle();
   $("modalBody").scrollTop=0;
 }
-function stopCommentListener() {
-  if (typeof commentUnsub==="function") {
-    commentUnsub();
-    commentUnsub=null;
-  }
-}
 function closeArticle() {
   $("articleModal").classList.remove("show");
   document.body.style.overflow="";
@@ -258,152 +251,118 @@ function closeArticle() {
 }
 
 /*
-  Komentar sengaja hanya memakai where(articleId == ID).
-  Tidak ada orderBy di query Firestore sehingga tidak memerlukan composite index.
-  Pengurutan terbaru dilakukan di browser.
-*/
+ * KUNCI: query komentar hanya memakai where().
+ * Tidak ada orderBy() sehingga tidak memerlukan composite index Firestore.
+ * Urutan terbaru diatur di browser berdasarkan createdAt.
+ */
 function loadComments() {
   stopCommentListener();
-  const list=$("commentList");
-  const count=$("commentCount");
-  const article=currentArticle();
-
-  if (!firebaseReady || !activeBulletin || !article || !article.id) {
-    list.textContent="Komentar belum tersedia.";
-    count.textContent="(0)";
+  const list = $("commentList");
+  const count = $("commentCount");
+  const article = currentArticle();
+  if (!list || !count) {
+    console.error("Elemen komentar tidak ditemukan di HTML.");
     return;
   }
-
-  const articleId=article.id;
-  list.textContent="Memuat komentar…";
-
-  commentUnsub=commentsRef()
-    .where("articleId","==",articleId)
-    .onSnapshot(snapshot => {
-      const rows=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
-      rows.sort((a,b)=>{
-        const at=a.createdAt && a.createdAt.toMillis ? a.createdAt.toMillis() : 0;
-        const bt=b.createdAt && b.createdAt.toMillis ? b.createdAt.toMillis() : 0;
-        return bt-at;
+  if (!firebaseReady || !activeBulletin || !article || !article.id) {
+    list.textContent = "Komentar belum tersedia.";
+    count.textContent = "(0)";
+    return;
+  }
+  const expectedArticleId = String(article.id);
+  list.textContent = "Memuat komentar…";
+  try {
+    commentUnsubscribe = commentsRef()
+      .where("articleId", "==", expectedArticleId)
+      .onSnapshot(snapshot => {
+        const rows = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
+        rows.sort((a,b) => timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
+        count.textContent = `(${rows.length})`;
+        list.innerHTML = rows.length ? rows.map(comment => `
+          <div class="comment">
+            <strong>${esc(comment.name || "Pembaca")}</strong>
+            <time>${esc(formatDate(comment.createdAt))}</time>
+            <p>${esc(comment.text || "")}</p>
+          </div>`).join("") : '<div class="status">Belum ada komentar. Jadilah yang pertama.</div>';
+      }, error => {
+        console.error("Listener komentar Firestore:", error);
+        count.textContent = "(!)";
+        list.textContent = "Komentar gagal dimuat: " + error.message;
       });
-      count.textContent=`(${rows.length})`;
-      list.innerHTML=rows.length ? rows.map(comment=>`
-        <div class="comment">
-          <strong>${esc(comment.name||"Pembaca")}</strong>
-          <time>${esc(formatDate(comment.createdAt))}</time>
-          <p>${esc(comment.text||"")}</p>
-        </div>`).join("") : '<div class="status">Belum ada komentar. Jadilah yang pertama.</div>';
-    },error=>{
-      console.error("Load comments:",error);
-      count.textContent="(—)";
-      list.textContent="Komentar gagal dimuat: "+error.message;
-    });
+  } catch (error) {
+    console.error("Gagal memasang listener komentar:", error);
+    count.textContent = "(!)";
+    list.textContent = "Tidak dapat memuat komentar: " + error.message;
+  }
 }
-
-$("toggleComments").onclick=()=>{
+$("toggleComments").onclick = () => {
   $("commentPanel").classList.toggle("show");
-  $("toggleComments").textContent=$("commentPanel").classList.contains("show")
-    ? "Sembunyikan komentar "+$("commentCount").textContent
-    : "Lihat komentar "+$("commentCount").textContent;
+  const visible = $("commentPanel").classList.contains("show");
+  $("toggleComments").textContent = (visible ? "Sembunyikan komentar " : "Lihat komentar ") + $("commentCount").textContent;
 };
-$("toggleCommentForm").onclick=()=>$("commentFormPanel").classList.toggle("show");
+$("toggleCommentForm").onclick = () => $("commentFormPanel").classList.toggle("show");
 
 $("commentForm").addEventListener("submit", async event => {
   event.preventDefault();
-
-  const statusNode = $("commentStatus");
   const button = $("submitComment");
   const textInput = $("commentText");
   const nameInput = $("commentName");
+  const statusNode = $("commentStatus");
   const article = currentArticle();
-
-  const setStatus = message => {
-    if (statusNode) statusNode.textContent = message;
-    else console.warn("Elemen #commentStatus tidak ditemukan:", message);
-  };
-
-  if (!firebaseReady || !db) {
-    setStatus("Firebase belum terhubung.");
-    return;
-  }
-  if (!article || !article.id) {
-    setStatus("ID artikel tidak ditemukan. Verifikasi data artikel di arsip.");
-    return;
-  }
-  if (!textInput) {
-    setStatus("Kolom komentar tidak ditemukan pada halaman.");
-    return;
-  }
-
-  const commentText = textInput.value.trim();
-  if (!commentText) {
-    setStatus("Komentar tidak boleh kosong.");
-    return;
-  }
-
-  if (button) button.disabled = true;
-  setStatus("Mengirim komentar…");
-
-  let saved = false;
+  const say = message => { if (statusNode) statusNode.textContent = message; };
+  if (!firebaseReady || !db) { say("Firebase belum terhubung."); return; }
+  if (!article || !article.id) { say("ID artikel tidak ditemukan."); return; }
+  const text = textInput.value.trim();
+  if (!text) { say("Komentar tidak boleh kosong."); return; }
+  button.disabled = true;
+  say("Mengirim komentar…");
   try {
     await commentsRef().add({
-      articleId: article.id,
-      name: nameInput && nameInput.value.trim() ? nameInput.value.trim() : "Pembaca",
-      text: commentText,
+      articleId: String(article.id),
+      name: nameInput.value.trim() || "Pembaca",
+      text,
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-    saved = true;
-  } catch (error) {
-    console.error("Firestore gagal menyimpan komentar:", error);
-    setStatus("Komentar gagal disimpan ke Firestore: " + error.message);
-  }
-
-  /* UI diperbarui di luar blok penyimpanan. Error tampilan tidak akan
-     dilaporkan keliru sebagai kegagalan menyimpan ke database. */
-  if (saved) {
     textInput.value = "";
-    setStatus("Komentar berhasil disimpan.");
-
-    const commentPanel = $("commentPanel");
-    if (commentPanel) commentPanel.classList.add("show");
-
-    const toggle = $("toggleComments");
-    const count = $("commentCount");
-    if (toggle) {
-      toggle.textContent = "Sembunyikan komentar " + (count ? count.textContent : "");
-    }
-    /* onSnapshot yang sudah aktif akan menampilkan komentar baru otomatis. */
+    say("Komentar berhasil disimpan.");
+    $("commentPanel").classList.add("show");
+    $("commentFormPanel").classList.remove("show");
+    $("toggleComments").textContent = "Sembunyikan komentar " + $("commentCount").textContent;
+    /* Listener onSnapshot aktif akan menerima dokumen baru secara otomatis. */
+  } catch (error) {
+    console.error("Gagal menyimpan komentar:", error);
+    say("Komentar gagal disimpan: " + error.message);
+  } finally {
+    button.disabled = false;
   }
-
-  if (button) button.disabled = false;
 });
 
-$("closeModal").onclick=closeArticle;
-$("articleModal").onclick=event=>{if(event.target.id==="articleModal")closeArticle();};
-$("prevArticle").onclick=()=>goSlide(activeArticleIndex-1);
-$("nextArticle").onclick=()=>goSlide(activeArticleIndex+1);
-let touchStartX=0;
-$("modalBody").addEventListener("touchstart",event=>touchStartX=event.changedTouches[0].screenX,{passive:true});
-$("modalBody").addEventListener("touchend",event=>{
+$("closeModal").onclick = closeArticle;
+$("articleModal").onclick = event => { if (event.target.id==="articleModal") closeArticle(); };
+$("prevArticle").onclick = () => goSlide(activeArticleIndex-1);
+$("nextArticle").onclick = () => goSlide(activeArticleIndex+1);
+let touchStartX = 0;
+$("modalBody").addEventListener("touchstart", event => { touchStartX=event.changedTouches[0].screenX; }, {passive:true});
+$("modalBody").addEventListener("touchend", event => {
   const delta=event.changedTouches[0].screenX-touchStartX;
-  if(Math.abs(delta)>65){if(delta<0)goSlide(activeArticleIndex+1);else goSlide(activeArticleIndex-1);}
-},{passive:true});
-document.addEventListener("keydown",event=>{
-  if(event.key==="Escape"){closeArticle();closeAdmin();}
-  if($("articleModal").classList.contains("show")){
-    if(event.key==="ArrowRight")goSlide(activeArticleIndex+1);
-    if(event.key==="ArrowLeft")goSlide(activeArticleIndex-1);
+  if (Math.abs(delta)>65) { if (delta<0) goSlide(activeArticleIndex+1); else goSlide(activeArticleIndex-1); }
+}, {passive:true});
+document.addEventListener("keydown", event => {
+  if (event.key==="Escape") { closeArticle(); closeAdmin(); }
+  if ($("articleModal").classList.contains("show")) {
+    if (event.key==="ArrowRight") goSlide(activeArticleIndex+1);
+    if (event.key==="ArrowLeft") goSlide(activeArticleIndex-1);
   }
 });
-$("search").oninput=renderPublic;
-$("yearFilter").onchange=renderPublic;
+$("search").oninput = renderPublic;
+$("yearFilter").onchange = renderPublic;
 
-/* Area pengelola */
+/* Pengelola */
 function openAdmin() {
   $("adminArea").classList.add("show");
   $("publicMain").style.display="none";
   window.scrollTo(0,0);
-  if(sessionStorage.getItem("bulletin_admin")==="yes") showDashboard();
+  if (sessionStorage.getItem("bulletin_admin")==="yes") showDashboard();
   else {
     $("loginView").style.display="block";
     $("dashboardView").style.display="none";
@@ -422,7 +381,7 @@ function showDashboard() {
 }
 $("adminEntry").onclick=openAdmin;
 function login() {
-  if($("pinInput").value===ADMIN_PIN) {
+  if ($("pinInput").value===ADMIN_PIN) {
     sessionStorage.setItem("bulletin_admin","yes");
     $("pinInput").value="";
     $("loginMessage").textContent="";
@@ -453,13 +412,10 @@ function addArticleEditor(data={}) {
   renumberArticles();
 }
 function renumberArticles() {
-  $$("#articleEditors .article-editor").forEach((element,index)=>{
-    element.querySelector(".article-number").textContent=index+1;
-  });
+  $$("#articleEditors .article-editor").forEach((element,index)=>{element.querySelector(".article-number").textContent=index+1;});
 }
 $("addArticleBtn").onclick=()=>addArticleEditor();
 $("resetFormBtn").onclick=resetEditor;
-
 function resetEditor() {
   $("editingId").value="";
   $("issueYear").value=new Date().getFullYear();
@@ -471,9 +427,9 @@ function resetEditor() {
   $("saveStatus").textContent="";
 }
 function renderAdminList() {
-  $("adminList").innerHTML=sorted().map(b=>`
+  $("adminList").innerHTML=sortedBulletins().map(b=>`
     <div class="adminrow">
-      <div><strong>${esc(b.year)} · Edisi ${esc(b.issue)}</strong><small>${(b.articles||[]).length} artikel · ${esc(b.name||"Buletin Mingguan")}</small></div>
+      <div><strong>${esc(b.year)} · Edisi ${esc(b.issue)}</strong><small>${(Array.isArray(b.articles)?b.articles.length:0)} artikel · ${esc(b.name||"Buletin Mingguan")}</small></div>
       <div class="rowactions"><button class="btn secondary edit-issue" data-id="${esc(b.id)}">Edit</button><button class="btn danger delete-issue" data-id="${esc(b.id)}">Hapus</button></div>
     </div>`).join("") || '<div class="status">Belum ada edisi yang tersimpan.</div>';
   $$("#adminList .edit-issue").forEach(button=>button.onclick=()=>editIssue(button.dataset.id));
@@ -487,25 +443,19 @@ function editIssue(id) {
   $("issueNumber").value=bulletin.issue;
   $("issueName").value=bulletin.name||"";
   $("articleEditors").innerHTML="";
-  (bulletin.articles||[]).forEach(article=>addArticleEditor(article));
+  (Array.isArray(bulletin.articles)?bulletin.articles:[]).forEach(article=>addArticleEditor(article));
   $("editorHeading").textContent=`Edit buletin ${bulletin.year} · Edisi ${bulletin.issue}`;
   $("saveStatus").textContent="";
   window.scrollTo({top:$("adminArea").offsetTop,behavior:"smooth"});
 }
-
 async function saveIssue() {
   if(!firebaseReady){toast("Firebase belum terhubung.");return;}
   const year=Number($("issueYear").value);
   const issue=Number($("issueNumber").value);
-  if(!Number.isInteger(year)||year<1900||year>2200||!Number.isInteger(issue)||issue<1){
-    toast("Isi tahun dan nomor edisi dengan benar.");return;
-  }
+  if(!Number.isInteger(year)||year<1900||year>2200||!Number.isInteger(issue)||issue<1){toast("Isi tahun dan nomor edisi dengan benar.");return;}
   const editors=$$("#articleEditors .article-editor");
   if(!editors.length){toast("Tambahkan minimal satu artikel.");return;}
-  if(editors.some(el=>!el.querySelector(".a-title").value.trim())){
-    toast("Setiap artikel harus memiliki judul.");return;
-  }
-
+  if(editors.some(el=>!el.querySelector(".a-title").value.trim())){toast("Setiap artikel harus memiliki judul.");return;}
   const button=$("saveIssueBtn");
   button.disabled=true;
   $("saveStatus").textContent="Menyimpan data ke Firestore…";
@@ -519,15 +469,9 @@ async function saveIssue() {
       author:element.querySelector(".a-author").value.trim(),
       review:element.querySelector(".a-review").value.trim()
     }));
-    const payload={
-      year,issue,
-      name:$("issueName").value.trim()||"Buletin Mingguan",
-      articles,
-      updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-    };
-    if(!old) payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();
-
-    /* Merge mempertahankan field lain pada dokumen lama dan subkoleksi komentar. */
+    const payload={year,issue,name:$("issueName").value.trim()||"Buletin Mingguan",articles,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(!old)payload.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    /* Merge mempertahankan field dokumen lain dan subkoleksi komentar yang sudah ada. */
     await db.collection("bulletins").doc(id).set(payload,{merge:true});
     $("saveStatus").textContent="Edisi berhasil disimpan.";
     toast("Edisi berhasil disimpan.");
@@ -537,19 +481,15 @@ async function saveIssue() {
     console.error("Save bulletin:",error);
     $("saveStatus").textContent="Gagal menyimpan: "+error.message;
     toast("Gagal menyimpan edisi: "+error.message);
-  } finally {
-    button.disabled=false;
-  }
+  } finally {button.disabled=false;}
 }
 $("saveIssueBtn").onclick=saveIssue;
-
 async function deleteIssue(id) {
   const bulletin=bulletins.find(item=>item.id===id);
-  if(!bulletin || !confirm(`Hapus buletin ${bulletin.year} edisi ${bulletin.issue}? Komentar pada edisi ini juga akan dihapus.`))return;
+  if(!bulletin||!confirm(`Hapus buletin ${bulletin.year} edisi ${bulletin.issue}? Komentar pada edisi ini juga akan dihapus.`))return;
   try {
     const ref=db.collection("bulletins").doc(id);
     const comments=await ref.collection("comments").get();
-    /* Hapus komentar dalam batch kecil agar tidak melewati batas operasi Firestore. */
     for(let start=0;start<comments.docs.length;start+=400) {
       const batch=db.batch();
       comments.docs.slice(start,start+400).forEach(doc=>batch.delete(doc.ref));
@@ -567,15 +507,12 @@ async function deleteIssue(id) {
 /* Ekspor Excel: setiap artikel menjadi pasangan kolom judul dan penulis. */
 function exportXlsx(rows,filename) {
   if(!window.XLSX){toast("Pustaka XLSX belum termuat.");return;}
-  const max=Math.max(0,...rows.map(b=>(b.articles||[]).length));
+  const max=Math.max(0,...rows.map(b=>(Array.isArray(b.articles)?b.articles.length:0)));
   const headers=["Tahun Buletin","Edisi Buletin"];
   for(let i=1;i<=max;i++)headers.push(`Artikel ${i}`,`Penulis ${i}`);
   const data=[headers,...rows.map(b=>{
     const row=[b.year,b.issue];
-    for(let i=0;i<max;i++){
-      const article=(b.articles||[])[i];
-      row.push(article?.title||"",article?.author||"");
-    }
+    for(let i=0;i<max;i++){const article=(b.articles||[])[i];row.push(article?.title||"",article?.author||"");}
     return row;
   })];
   const sheet=XLSX.utils.aoa_to_sheet(data);
@@ -586,14 +523,14 @@ function exportXlsx(rows,filename) {
 }
 $("exportAllBtn").onclick=()=>{
   if(!bulletins.length){toast("Belum ada data untuk diekspor.");return;}
-  exportXlsx(sorted(),"Katalog_Buletin_Sepanjang_Masa.xlsx");
+  exportXlsx(sortedBulletins(),"Katalog_Buletin_Sepanjang_Masa.xlsx");
 };
 $("exportYearBtn").onclick=()=>{
   const years=[...new Set(bulletins.map(b=>Number(b.year)))].sort((a,b)=>b-a);
   if(!years.length){toast("Belum ada data untuk diekspor.");return;}
   const chosen=prompt("Masukkan tahun yang ingin diekspor:\n"+years.join(", "),String(years[0]));
   if(chosen===null)return;
-  const rows=sorted().filter(b=>Number(b.year)===Number(chosen));
+  const rows=sortedBulletins().filter(b=>Number(b.year)===Number(chosen));
   if(!rows.length){toast("Tidak ditemukan data untuk tahun tersebut.");return;}
   exportXlsx(rows,`Katalog_Buletin_${chosen}.xlsx`);
 };
