@@ -32,7 +32,7 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
  <div id="dashboardView" style="display:none">
   <div class="adminhead"><div><div class="eyebrow" style="color:var(--blue)">Area pengelola</div><h2>Kelola buletin</h2></div><div class="rowactions"><button class="btn secondary" id="exportYearBtn">Ekspor tahunan XLSX</button><button class="btn secondary" id="exportAllBtn">Ekspor semua XLSX</button><button class="btn danger" id="logoutBtn">Keluar</button></div></div>
   <div class="panel"><h3 style="font:20px Georgia;margin:0 0 13px" id="editorHeading">Tambah edisi baru</h3><input type="hidden" id="editingId"><div class="admin-grid">
-   <div class="formgroup"><label>Tahun buletin</label><input class="field" id="issueYear" type="number" min="1900" max="2200" placeholder="2026"></div>
+   <div class="formgroup"><label>Tahun buletin</label><input class="field" id="issueYear" type="number" min="1" placeholder="VII"></div>
    <div class="formgroup"><label>Nomor edisi</label><input class="field" id="issueNumber" type="number" min="1" placeholder="52"></div>
    <div class="formgroup"><label>Nama / keterangan edisi (opsional)</label><input class="field" id="issueName" placeholder="Buletin Mingguan"></div>
   </div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px"><h3 style="font:19px Georgia;margin:0">Daftar artikel</h3><button class="btn secondary" id="addArticleBtn">+ Tambah artikel</button></div><div id="articleEditors"></div><div style="display:flex;gap:8px;margin-top:17px;flex-wrap:wrap"><button class="btn" id="saveIssueBtn">Simpan edisi</button><button class="btn secondary" id="resetFormBtn">Kosongkan formulir</button></div><div class="status" id="saveStatus"></div></div>
@@ -199,7 +199,7 @@ function renderPublic() {
   $("bulletinGrid").innerHTML = list.map(b => {
     const articles = Array.isArray(b.articles) ? b.articles : [];
     return `<article class="card" data-id="${esc(b.id)}">
-      <div class="banner pattern-${patternFor(b)}"><div class="k">Buletin · Arsip tahunan</div><div class="n">Ed. ${String(b.issue).padStart(2,"0")}</div><div class="y">Th. ${esc(b.year)}</div><div class="watermark">B.</div></div>
+      <div class="banner pattern-${patternFor(b)}"><div class="k">Buletin Mingguan</div><div class="n">Ed. ${String(b.issue).padStart(2,"0")}</div><div class="y">Th. ${esc(b.year)}</div><div class="watermark">B.</div></div>
       <div class="bodycard"><div class="meta"><span>${esc(b.name||"Buletin Mingguan")}</span><span class="count">${articles.length} Artikel</span></div>
       <h3>Buletin Tahun ${esc(b.year)} · Edisi ${esc(b.issue)}</h3>
       <ul class="titles">${articles.slice(0,4).map(a=>`<li>${esc(a.title||"Tanpa judul")}</li>`).join("")}${articles.length>4?`<li>+ ${articles.length-4} artikel lainnya</li>`:""}</ul>
