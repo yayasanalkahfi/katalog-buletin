@@ -43,7 +43,10 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
 <div class="overlay" id="articleModal" role="dialog" aria-modal="true">
  <div class="modal"><div class="modalhead"><div><div class="mutedcap">Arsip buletin · <span id="modalYear"></span></div><div class="modaltitle" id="modalIssue"></div></div><button class="x" id="closeModal" aria-label="Tutup">×</button></div>
  <div class="modalbody" id="modalBody"><div class="slidecount" id="slideCount"></div><div class="article-layout"><div class="copy"><span class="tag">Artikel buletin</span><h2 id="articleTitle"></h2><div class="author" id="articleAuthor"></div><div class="review" id="articleReview"></div></div></div>
- <div class="comments"><div class="comment-actions"><button class="softbtn" id="toggleComments">Lihat komentar <span id="commentCount">(0)</span></button><button class="softbtn primary" id="toggleCommentForm">Berikan komentar</button></div><div class="comment-panel" id="commentPanel"><div class="comment-list" id="commentList">Komentar akan dimuat saat artikel dibuka.</div></div><div class="comment-panel" id="commentFormPanel"><form class="comment-form" id="commentForm"><input class="field" id="commentName" maxlength="70" placeholder="Nama (opsional)"><textarea class="area" id="commentText" maxlength="2000" required placeholder="Tulis komentar terkait artikel ini…"></textarea><button class="btn" id="submitComment" type="submit">Kirim komentar</button><div class="status" id="commentStatus" aria-live="polite"></div></form></div></div>
+ <div class="comments"><div class="comment-actions"><button class="softbtn" id="toggleComments">
+  <span id="toggleCommentsLabel">Lihat komentar</span>
+  <span id="commentCount">(0)</span>
+</button><button class="softbtn primary" id="toggleCommentForm">Berikan komentar</button></div><div class="comment-panel" id="commentPanel"><div class="comment-list" id="commentList">Komentar akan dimuat saat artikel dibuka.</div></div><div class="comment-panel" id="commentFormPanel"><form class="comment-form" id="commentForm"><input class="field" id="commentName" maxlength="70" placeholder="Nama (opsional)"><textarea class="area" id="commentText" maxlength="2000" required placeholder="Tulis komentar terkait artikel ini…"></textarea><button class="btn" id="submitComment" type="submit">Kirim komentar</button><div class="status" id="commentStatus" aria-live="polite"></div></form></div></div>
  </div><div class="modalnav"><div class="dots" id="slideDots"></div><div class="rowactions"><button class="navbtn" id="prevArticle">← Sebelumnya</button><button class="navbtn primary" id="nextArticle">Berikutnya →</button></div></div></div>
 </div>
 <div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;padding:11px 16px;border-radius:9px;font-size:12px;display:none;z-index:50;max-width:90vw"></div>
@@ -69,6 +72,7 @@ let firebaseReady = false;
 let bulletins = [];
 let activeBulletin = null;
 let activeArticleIndex = 0;
+let commentUnsub = null;
 let commentUnsubscribe = null;
 let toastTimer = null;
 
@@ -132,11 +136,12 @@ function commentsRef() {
   if (!db || !activeBulletin || !activeBulletin.id) throw new Error("Referensi edisi buletin tidak ditemukan.");
   return db.collection("bulletins").doc(activeBulletin.id).collection("comments");
 }
+
 function stopCommentListener() {
-  if (typeof commentUnsubscribe === "function") {
-    commentUnsubscribe();
+  if (typeof commentUnsub === "function") {
+    commentUnsub();
   }
-  commentUnsubscribe = null;
+  commentUnsub = null;
 }
 
 async function loadBulletins() {
@@ -232,9 +237,9 @@ function renderArticle() {
   $("nextArticle").textContent = $("nextArticle").disabled ? "Artikel terakhir" : "Berikutnya →";
   $("commentPanel").classList.remove("show");
   $("commentFormPanel").classList.remove("show");
-  setText("toggleComments", "Lihat komentar");
-  setText("commentCount", "(0)");
-  setText("commentList", "Memuat komentar…");
+ setText("toggleCommentsLabel", "Lihat komentar");
+setText("commentCount", "(0)");
+setText("commentList", "Memuat komentar…");
   setText("commentStatus", "");
   loadComments();
 }
@@ -255,50 +260,73 @@ function closeArticle() {
  * Tidak ada orderBy() sehingga tidak memerlukan composite index Firestore.
  * Urutan terbaru diatur di browser berdasarkan createdAt.
  */
-function loadComments() {
+
+async function loadComments() {
   stopCommentListener();
+
   const list = $("commentList");
   const count = $("commentCount");
   const article = currentArticle();
+
   if (!list || !count) {
-    console.error("Elemen komentar tidak ditemukan di HTML.");
+    console.error("Elemen komentar tidak ditemukan.");
     return;
   }
+
   if (!firebaseReady || !activeBulletin || !article || !article.id) {
     list.textContent = "Komentar belum tersedia.";
     count.textContent = "(0)";
     return;
   }
-  const expectedArticleId = String(article.id);
-  list.textContent = "Memuat komentar…";
+
+  list.textContent = "Mengambil komentar dari database...";
+  count.textContent = "(...)";
+
   try {
-    commentUnsubscribe = commentsRef()
-      .where("articleId", "==", expectedArticleId)
-      .onSnapshot(snapshot => {
-        const rows = snapshot.docs.map(doc => ({id:doc.id,...doc.data()}));
-        rows.sort((a,b) => timestampMillis(b.createdAt)-timestampMillis(a.createdAt));
-        count.textContent = `(${rows.length})`;
-        list.innerHTML = rows.length ? rows.map(comment => `
+    // Ambil seluruh komentar dari subkoleksi edisi aktif.
+    const snapshot = await commentsRef().get({
+      source: "server"
+    });
+
+    const rows = snapshot.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter(comment => comment.articleId === article.id);
+
+    rows.sort((a, b) => {
+      const at = a.createdAt?.toMillis?.() || 0;
+      const bt = b.createdAt?.toMillis?.() || 0;
+      return bt - at;
+    });
+
+    count.textContent = `(${rows.length})`;
+
+    list.innerHTML = rows.length
+      ? rows.map(comment => `
           <div class="comment">
             <strong>${esc(comment.name || "Pembaca")}</strong>
             <time>${esc(formatDate(comment.createdAt))}</time>
             <p>${esc(comment.text || "")}</p>
-          </div>`).join("") : '<div class="status">Belum ada komentar. Jadilah yang pertama.</div>';
-      }, error => {
-        console.error("Listener komentar Firestore:", error);
-        count.textContent = "(!)";
-        list.textContent = "Komentar gagal dimuat: " + error.message;
-      });
+          </div>
+        `).join("")
+      : '<div class="status">Belum ada komentar. Jadilah yang pertama.</div>';
+
   } catch (error) {
-    console.error("Gagal memasang listener komentar:", error);
+    console.error("KESALAHAN MEMUAT KOMENTAR:", error);
+
     count.textContent = "(!)";
-    list.textContent = "Tidak dapat memuat komentar: " + error.message;
+    list.textContent =
+      "Gagal mengambil komentar: " + error.message;
   }
 }
 $("toggleComments").onclick = () => {
   $("commentPanel").classList.toggle("show");
+
   const visible = $("commentPanel").classList.contains("show");
-  $("toggleComments").textContent = (visible ? "Sembunyikan komentar " : "Lihat komentar ") + $("commentCount").textContent;
+
+  setText(
+    "toggleCommentsLabel",
+    visible ? "Sembunyikan komentar" : "Lihat komentar"
+  );
 };
 $("toggleCommentForm").onclick = () => $("commentFormPanel").classList.toggle("show");
 
@@ -327,7 +355,7 @@ $("commentForm").addEventListener("submit", async event => {
     say("Komentar berhasil disimpan.");
     $("commentPanel").classList.add("show");
     $("commentFormPanel").classList.remove("show");
-    $("toggleComments").textContent = "Sembunyikan komentar " + $("commentCount").textContent;
+      await loadComments();
     /* Listener onSnapshot aktif akan menerima dokumen baru secara otomatis. */
   } catch (error) {
     console.error("Gagal menyimpan komentar:", error);
