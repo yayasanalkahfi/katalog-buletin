@@ -308,42 +308,74 @@ $("toggleComments").onclick=()=>{
 };
 $("toggleCommentForm").onclick=()=>$("commentFormPanel").classList.toggle("show");
 
-$("commentForm").addEventListener("submit",async event=>{
+$("commentForm").addEventListener("submit", async event => {
   event.preventDefault();
-  const status=$("commentStatus");
-  const button=$("submitComment");
-  const textInput=$("commentText");
-  const nameInput=$("commentName");
-  const article=currentArticle();
 
-  if (!firebaseReady || !db) { status.textContent="Firebase belum terhubung."; return; }
-  if (!article || !article.id) { status.textContent="ID artikel tidak ditemukan. Verifikasi data artikel di arsip."; return; }
-  const commentText=textInput.value.trim();
-  if (!commentText) { status.textContent="Komentar tidak boleh kosong."; return; }
+  const statusNode = $("commentStatus");
+  const button = $("submitComment");
+  const textInput = $("commentText");
+  const nameInput = $("commentName");
+  const article = currentArticle();
 
-  button.disabled=true;
-  status.textContent="Mengirim komentar…";
+  const setStatus = message => {
+    if (statusNode) statusNode.textContent = message;
+    else console.warn("Elemen #commentStatus tidak ditemukan:", message);
+  };
 
+  if (!firebaseReady || !db) {
+    setStatus("Firebase belum terhubung.");
+    return;
+  }
+  if (!article || !article.id) {
+    setStatus("ID artikel tidak ditemukan. Verifikasi data artikel di arsip.");
+    return;
+  }
+  if (!textInput) {
+    setStatus("Kolom komentar tidak ditemukan pada halaman.");
+    return;
+  }
+
+  const commentText = textInput.value.trim();
+  if (!commentText) {
+    setStatus("Komentar tidak boleh kosong.");
+    return;
+  }
+
+  if (button) button.disabled = true;
+  setStatus("Mengirim komentar…");
+
+  let saved = false;
   try {
     await commentsRef().add({
-      articleId:article.id,
-      name:nameInput.value.trim()||"Pembaca",
-      text:commentText,
-      createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      articleId: article.id,
+      name: nameInput && nameInput.value.trim() ? nameInput.value.trim() : "Pembaca",
+      text: commentText,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-
-    /* Jika baris ini tercapai, Firestore sudah mengonfirmasi penyimpanan. */
-    textInput.value="";
-    status.textContent="Komentar berhasil dikirim.";
-    $("commentPanel").classList.add("show");
-    $("toggleComments").textContent="Sembunyikan komentar "+$("commentCount").textContent;
-    /* Listener aktif akan menerima dokumen baru secara otomatis. Tidak perlu dipasang ulang. */
-  } catch(error) {
-    console.error("Save comment:",error);
-    status.textContent="Komentar gagal disimpan: "+error.message;
-  } finally {
-    button.disabled=false;
+    saved = true;
+  } catch (error) {
+    console.error("Firestore gagal menyimpan komentar:", error);
+    setStatus("Komentar gagal disimpan ke Firestore: " + error.message);
   }
+
+  /* UI diperbarui di luar blok penyimpanan. Error tampilan tidak akan
+     dilaporkan keliru sebagai kegagalan menyimpan ke database. */
+  if (saved) {
+    textInput.value = "";
+    setStatus("Komentar berhasil disimpan.");
+
+    const commentPanel = $("commentPanel");
+    if (commentPanel) commentPanel.classList.add("show");
+
+    const toggle = $("toggleComments");
+    const count = $("commentCount");
+    if (toggle) {
+      toggle.textContent = "Sembunyikan komentar " + (count ? count.textContent : "");
+    }
+    /* onSnapshot yang sudah aktif akan menampilkan komentar baru otomatis. */
+  }
+
+  if (button) button.disabled = false;
 });
 
 $("closeModal").onclick=closeArticle;
