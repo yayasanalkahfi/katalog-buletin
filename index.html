@@ -40,6 +40,47 @@ main{max-width:1180px;margin:auto;padding:27px 20px 70px}.toolbar{display:flex;j
 footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a99a2;font-size:10px}
 .overlay{display:none;position:fixed;inset:0;background:#071b2bdc;backdrop-filter:blur(6px);z-index:20;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{background:#f8fafb;border-radius:18px;width:min(940px,100%);max-height:94vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 90px #0006}.modalhead{background:var(--navy);color:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}.mutedcap{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#9dc8d1}.modaltitle{font:20px Georgia;margin-top:4px}.x{width:35px;height:35px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:white;font-size:20px}.modalbody{padding:22px;overflow:auto}.slidecount{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#82939d;margin-bottom:12px}.article-layout{display:block;max-width:780px;margin:0 auto}.copy .tag{display:inline-block;background:#e4f0f2;color:#276a79;padding:6px 9px;border-radius:4px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.copy h2{font:500 clamp(25px,3vw,35px)/1.14 Georgia;margin:13px 0 7px}.author{font-size:11px;color:var(--blue);font-weight:700;margin-bottom:13px}.review{font-size:13px;line-height:1.8;color:#5e707c;white-space:pre-wrap}.comments{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.comment-actions{display:flex;gap:9px;flex-wrap:wrap}.softbtn{border:1px solid #dbe5e9;background:white;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:11px}.softbtn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.comment-panel{display:none;margin-top:13px}.comment-panel.show{display:block}.comment-list{max-height:220px;overflow:auto;display:grid;gap:8px;margin-bottom:12px}.comment{background:white;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.comment strong{font-size:11px}.comment time{font-size:9px;color:#9aa6ad;margin-left:8px}.comment p{font-size:11px;color:#596d79;line-height:1.5;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.comment-form{display:grid;gap:8px}.comment-form .field,.comment-form .area{width:100%}.area{resize:vertical;min-height:75px}.modalnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;border-top:1px solid var(--line);background:#fff}.dots{display:flex;gap:6px}.dot{width:7px;height:7px;border:0;padding:0;border-radius:20px;background:#d3dde2}.dot.active{width:20px;background:var(--blue)}.navbtn{border:1px solid #dbe4e9;background:white;border-radius:8px;padding:9px 12px;font-size:11px}.navbtn.primary{background:var(--navy);color:white;border-color:var(--navy)}.navbtn:disabled{opacity:.35;cursor:default}
 .adminwrap{max-width:1180px;margin:24px auto 60px;padding:0 20px;display:none}.adminwrap.show{display:block}.adminhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.adminhead h2{font:26px Georgia;margin:0}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:15px;box-shadow:0 3px 15px #17354a08}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgroup{display:grid;gap:6px}.formgroup label{font-size:11px;font-weight:700;color:#5f7380}.formgroup .field,.formgroup .area,.formgroup .select{width:100%}.article-editor{border:1px solid var(--line);border-radius:11px;padding:14px;margin-top:12px;background:#fbfcfd}.article-editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800}.article-editor .admin-grid{grid-template-columns:1fr 1fr}.article-editor .wide{grid-column:1/-1}.btn{border:0;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:700;background:var(--navy);color:white}.btn.secondary{background:#e8f0f3;color:#285d70}.btn.danger{background:#fff0f0;color:var(--danger)}.btn:disabled{opacity:.55;cursor:wait}.adminlist{display:grid;gap:8px}.adminrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:9px}.adminrow strong{font-size:12px}.adminrow small{display:block;color:var(--muted);margin-top:3px;font-size:10px}.rowactions{display:flex;gap:6px;flex-wrap:wrap}.notice{padding:10px 12px;background:#fff8e9;border:1px solid #f0dfb9;color:#755c2d;border-radius:8px;font-size:11px;line-height:1.5;margin-top:10px}.status{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}.loginbox{max-width:380px;margin:55px auto;background:white;padding:24px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.loginbox h2{font:25px Georgia;margin:0 0 7px}.loginbox p{font-size:12px;color:var(--muted);line-height:1.6}.loginbox .field{width:100%;margin:8px 0}
+/* Tombol kembali ke atas */
+.back-to-top{
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:50%;
+  background:var(--navy);
+  color:#fff;
+  font-size:23px;
+  font-weight:bold;
+  box-shadow:0 5px 18px #102c4338;
+  display:grid;
+  place-items:center;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(12px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+  z-index:15;
+}
+
+.back-to-top.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.back-to-top:hover{
+  background:var(--blue);
+}
+
+@media(max-width:600px){
+  .back-to-top{
+    right:16px;
+    bottom:18px;
+    width:43px;
+    height:43px;
+  }
+}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{margin-top:34px}}
 @media(max-width:600px){.hero{padding:18px 16px 27px}.hero-inner{margin-top:33px}.hero h1{font-size:39px}.stats{gap:18px}.stat strong{font-size:21px}main{padding:22px 14px 50px}.toolbar{align-items:flex-start}.tools{width:100%}.search{flex:1;min-width:0}.grid{grid-template-columns:1fr;gap:13px}.banner{height:130px}.overlay{padding:0;align-items:flex-end}.modal{width:100%;max-height:96vh;border-radius:17px 17px 0 0}.modalbody{padding:16px}.copy h2{font-size:27px;margin:9px 0 5px}.review{font-size:12px}.modalhead{padding:14px 17px}.modalnav{padding:11px 15px}.adminwrap{padding:0 13px}.admin-grid,.article-editor .admin-grid{grid-template-columns:1fr}.article-editor .wide{grid-column:auto}.adminrow{align-items:flex-start;flex-direction:column}}
 </style>
@@ -76,6 +117,11 @@ footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:#8a
 </button><button class="softbtn primary" id="toggleCommentForm">Berikan komentar</button></div><div class="comment-panel" id="commentPanel"><div class="comment-list" id="commentList">Komentar akan dimuat saat artikel dibuka.</div></div><div class="comment-panel" id="commentFormPanel"><form class="comment-form" id="commentForm"><input class="field" id="commentName" maxlength="70" placeholder="Nama (opsional)"><textarea class="area" id="commentText" maxlength="2000" required placeholder="Tulis komentar terkait artikel ini…"></textarea><button class="btn" id="submitComment" type="submit">Kirim komentar</button><div class="status" id="commentStatus" aria-live="polite"></div></form></div></div>
  </div><div class="modalnav"><div class="dots" id="slideDots"></div><div class="rowactions"><button class="navbtn" id="prevArticle">← Sebelumnya</button><button class="navbtn primary" id="nextArticle">Berikutnya →</button></div></div></div>
 </div>
+<button id="backToTop" class="back-to-top"
+  type="button" aria-label="Kembali ke atas"
+  title="Kembali ke atas">
+  ↑
+</button>
 <div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#102c43;color:#fff;padding:11px 16px;border-radius:9px;font-size:12px;display:none;z-index:50;max-width:90vw"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -615,6 +661,20 @@ $("exportYearBtn").onclick=()=>{
   const rows=sortedBulletins().filter(b=>Number(b.year)===Number(chosen));
   if(!rows.length){toast("Tidak ditemukan data untuk tahun tersebut.");return;}
   exportXlsx(rows,`Katalog_Buletin_${chosen}.xlsx`);
+};
+
+/* Tombol kembali ke atas */
+const backToTop = $("backToTop");
+
+window.addEventListener("scroll", () => {
+  backToTop.classList.toggle("show", window.scrollY > 300);
+}, { passive:true });
+
+backToTop.onclick = () => {
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 };
 
 function boot() {
